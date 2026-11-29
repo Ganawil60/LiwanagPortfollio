@@ -248,7 +248,7 @@ function Hero() {
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6L12 2zm7 11l.9 2.6L22.5 16l-2.6.9L19 19.5l-.9-2.6-2.6-.9 2.6-.9L19 13zM6 15l.7 2.1L8.8 18l-2.1.7L6 20.8l-.7-2.1L3.2 18l2.1-.9L6 15z" />
             </svg>
-            AI-Assisted Developer
+            Frontend/Software Developer
           </span>
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl">
             Front-End <span className="text-[#7ef0c0]">Developer</span>
