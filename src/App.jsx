@@ -226,9 +226,8 @@ function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5">
-        <a href="#home" className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.3px] text-[#171717]">
-          <span className="inline-block h-0 w-0 border-x-[7px] border-b-[12px] border-x-transparent border-b-[#171717]" aria-hidden="true" />
-          Lee
+        <a href="#home" className="rounded-lg border-2 border-[#171717] px-2.5 py-0.5 text-lg font-extrabold tracking-widest text-[#171717] transition-colors hover:bg-[#171717] hover:text-white">
+          LEE
         </a>
 
         {/* Desktop links */}
