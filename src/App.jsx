@@ -15,6 +15,21 @@ import ipv6 from './assets/images/IPv6.jpeg'
 import outskill from './assets/images/Outskill.png'
 import gsdc from './assets/images/GSDC.png'
 
+// ---------- Project screenshots (save these files in src/assets/images/) ----------
+import hmsLogin from './assets/images/hms-login.png'
+import hmsDashboard from './assets/images/hms-dashboard.png'
+import hmsRooms from './assets/images/hms-rooms.png'
+
+import fildrOrganize from './assets/images/fildr-organize.png'
+import fildrAuto from './assets/images/fildr-automanage.png'
+import fildrTools from './assets/images/fildr-tools.png'
+import fildrSettings from './assets/images/fildr-settings.png'
+import fildrHelp from './assets/images/fildr-help.png'
+
+import galleryHero from './assets/images/gallery-hero.png'
+import galleryGrid from './assets/images/gallery-grid.png'
+import galleryView from './assets/images/gallery-lightbox.png'
+
 // ---------- Edit your details here ----------
 const PROFILE = {
   name: 'Lee Andrei',
@@ -28,17 +43,29 @@ const PROJECTS = [
     tag: 'Capstone Project',
     title: 'Hostel Management System with LMS Integration',
     tagline: '',
+    images: [
+      { src: hmsLogin, caption: 'Login page' },
+      { src: hmsDashboard, caption: 'Admin dashboard' },
+      { src: hmsRooms, caption: 'Front desk: Rooms' },
+    ],
     desc: "Served as the Lead Front-End Developer for an enterprise-scale platform combining a Hostel Management System, Inventory, and an LMS for the Institute of Management. Built the first version of the user interfaces and interactive UI logic from scratch using Vanilla JavaScript, HTML5, and CSS3, then used AI-assisted development to refine the design, optimize performance, fix errors, and build out additional front-end features, ensuring seamless integration with the backend developer’s architecture.",
     role: 'Lead Front-End Developer',
     stack: ['HTML5', 'CSS3', 'Vanilla JavaScript'],
     extraLabel: 'Modules',
     extra: ['Hostel Management', 'Inventory', 'LMS'],
-    links: [],    
+    links: [],
   },
   {
     tag: 'Side Project',
     title: 'Fildr',
     tagline: 'Fill. Folder. Done.',
+    images: [
+      { src: fildrOrganize, caption: 'Organize' },
+      { src: fildrAuto, caption: 'Auto-manage' },
+      { src: fildrTools, caption: 'Tools' },
+      { src: fildrSettings, caption: 'Settings' },
+      { src: fildrHelp, caption: 'Help' },
+    ],
     desc: 'Stop sorting files by hand. Fildr is a free Windows app that previews where every file will go, sorts them into folders like Pictures, Videos, and Docs, and can watch a folder in the background to sort new files as they arrive. Includes Undo, a duplicate finder, and an activity log. Built with Python and CustomTkinter, packaged with PyInstaller and Inno Setup as a Windows installer.',
     role: 'Solo Developer',
     stack: ['Python', 'customtkinter', 'PyInstaller'],
@@ -54,11 +81,16 @@ const PROJECTS = [
     tag: 'Side Project',
     title: 'Liwanag-Gallery',
     tagline: '',
+    images: [
+      { src: galleryHero, caption: 'Hero' },
+      { src: galleryGrid, caption: 'Photo grid' },
+      { src: galleryView, caption: 'Full-size viewer' },
+    ],
     desc: "A home for my favorite photography. Liwanag Gallery is a gallery website where I share my best shots, built around a clean layout that lets the photos take center stage. Images are hosted on Cloudinary, which handles storage, resizing, and fast delivery. Designed and built by me as a personal side project.",
     role: 'Solo Developer',
     stack: ['Tailwind CSS', 'Next.js', 'React'],
     extraLabel: 'Image Library',
-    extra: ['Claudinary'],
+    extra: ['Cloudinary'],
     links: [
       { label: 'Visit', href: 'https://liwanag-gallery.vercel.app/' },
     ],
@@ -317,7 +349,112 @@ function Skills() {
 }
 
 // ---------- Projects ----------
-function Projects() {
+// Screenshot carousel: arrows, dots, swipe on touch, and left/right keys when focused.
+// Clicking a slide opens it full size in the same lightbox used by the certificates.
+function Carousel({ images, title, onOpen }) {
+  const [index, setIndex] = useState(0)
+  const touchStart = useRef(null)
+  const count = images.length
+
+  if (!count) return null
+
+  const go = (n) => setIndex((n + count) % count)
+
+  const onTouchEnd = (e) => {
+    if (touchStart.current === null) return
+    const dx = e.changedTouches[0].clientX - touchStart.current
+    touchStart.current = null
+    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1))
+  }
+
+  const onKeyDown = (e) => {
+    if (e.key === 'ArrowLeft') go(index - 1)
+    if (e.key === 'ArrowRight') go(index + 1)
+  }
+
+  return (
+    <div
+      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#08110f]/60 outline-none focus-visible:border-[#7ef0c0]/50"
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      onTouchStart={(e) => (touchStart.current = e.touches[0].clientX)}
+      onTouchEnd={onTouchEnd}
+      role="group"
+      aria-roledescription="carousel"
+      aria-label={`${title} screenshots`}
+    >
+      {/* Slides */}
+      <div
+        className="flex transition-transform duration-500 ease-out"
+        style={{ transform: `translateX(-${index * 100}%)` }}
+      >
+        {images.map((img, i) => (
+          <button
+            key={img.src}
+            type="button"
+            onClick={() => onOpen({ img: img.src, title: `${title}: ${img.caption}` })}
+            className="aspect-[16/10] w-full shrink-0 cursor-zoom-in"
+            aria-hidden={i !== index}
+            tabIndex={i === index ? 0 : -1}
+          >
+            <img
+              src={img.src}
+              alt={`${title}: ${img.caption}`}
+              loading="lazy"
+              draggable="false"
+              className="h-full w-full object-cover object-top"
+            />
+          </button>
+        ))}
+      </div>
+
+      {/* Arrows (only when there is more than one image) */}
+      {count > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={() => go(index - 1)}
+            aria-label="Previous screenshot"
+            className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg text-white opacity-100 backdrop-blur transition-all hover:bg-[#7ef0c0] hover:text-[#08110f] lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={() => go(index + 1)}
+            aria-label="Next screenshot"
+            className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg text-white opacity-100 backdrop-blur transition-all hover:bg-[#7ef0c0] hover:text-[#08110f] lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100"
+          >
+            ›
+          </button>
+        </>
+      )}
+
+      {/* Caption + dots */}
+      <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3">
+        <p className="truncate font-mono text-xs text-slate-400">{images[index].caption}</p>
+        {count > 1 && (
+          <div className="flex shrink-0 items-center gap-1.5">
+            {images.map((img, i) => (
+              <button
+                key={img.src}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`Go to screenshot ${i + 1}`}
+                aria-current={i === index}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  i === index ? 'w-5 bg-[#7ef0c0]' : 'w-2 bg-white/20 hover:bg-white/40'
+                }`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function Projects({ onOpen }) {
   return (
     <section id="proj" className="px-5 py-20 md:py-28">
       <div className="mx-auto max-w-5xl">
@@ -355,27 +492,31 @@ function Projects() {
                 )}
               </div>
 
-              <div className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-[#08110f]/60 p-6 lg:col-span-2">
-                <div>
-                  <p className="mb-1 font-mono text-xs uppercase tracking-widest text-slate-500">Role</p>
-                  <p className="font-semibold text-[#7ef0c0]">{p.role}</p>
-                </div>
-                <div>
-                  <p className="mb-2 font-mono text-xs uppercase tracking-widest text-slate-500">Tech Stack</p>
-                  <div className="flex flex-wrap gap-2">
-                    {p.stack.map((s) => (
-                      <span key={s} className="rounded-lg bg-white/5 px-3 py-1.5 text-sm text-slate-200">{s}</span>
-                    ))}
+              <div className="flex min-w-0 flex-col gap-6 lg:col-span-2">
+                <div className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-[#08110f]/60 p-6">
+                  <div>
+                    <p className="mb-1 font-mono text-xs uppercase tracking-widest text-slate-500">Role</p>
+                    <p className="font-semibold text-[#7ef0c0]">{p.role}</p>
+                  </div>
+                  <div>
+                    <p className="mb-2 font-mono text-xs uppercase tracking-widest text-slate-500">Tech Stack</p>
+                    <div className="flex flex-wrap gap-2">
+                      {p.stack.map((s) => (
+                        <span key={s} className="rounded-lg bg-white/5 px-3 py-1.5 text-sm text-slate-200">{s}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="mb-2 font-mono text-xs uppercase tracking-widest text-slate-500">{p.extraLabel}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {p.extra.map((m) => (
+                        <span key={m} className="rounded-lg bg-[#7ef0c0]/10 px-3 py-1.5 text-sm text-[#7ef0c0]">{m}</span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-                <div>
-                  <p className="mb-2 font-mono text-xs uppercase tracking-widest text-slate-500">{p.extraLabel}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {p.extra.map((m) => (
-                      <span key={m} className="rounded-lg bg-[#7ef0c0]/10 px-3 py-1.5 text-sm text-[#7ef0c0]">{m}</span>
-                    ))}
-                  </div>
-                </div>
+
+                <Carousel images={p.images} title={p.title} onOpen={onOpen} />
               </div>
             </Reveal>
           ))}
@@ -519,7 +660,7 @@ function App() {
       <Navbar />
       <Hero />
       <Skills />
-      <Projects />
+      <Projects onOpen={setActiveCert} />
       <Certificates onOpen={setActiveCert} />
       <Education />
       <Contact />
