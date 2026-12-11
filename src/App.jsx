@@ -383,6 +383,7 @@ function Carousel({ images, title, onOpen }) {
       aria-roledescription="carousel"
       aria-label={`${title} screenshots`}
     >
+      <div className="relative overflow-hidden">
       {/* Slides */}
       <div
         className="flex transition-transform duration-500 ease-out"
@@ -429,6 +430,10 @@ function Carousel({ images, title, onOpen }) {
           </button>
         </>
       )}
+
+      {/* Slight darkening that fades away on hover/focus */}
+      <div className="pointer-events-none absolute inset-0 bg-black/40 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0" />
+      </div>
 
       {/* Caption + dots */}
       <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3">
@@ -514,9 +519,9 @@ function Projects({ onOpen }) {
                       ))}
                     </div>
                   </div>
-                </div>
 
-                <Carousel images={p.images} title={p.title} onOpen={onOpen} />
+                  <Carousel images={p.images} title={p.title} onOpen={onOpen} />
+                </div>
               </div>
             </Reveal>
           ))}
