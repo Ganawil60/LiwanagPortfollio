@@ -26,6 +26,9 @@ import fildrTools from './assets/images/fildr-tools.png'
 import fildrSettings from './assets/images/fildr-settings.png'
 import fildrHelp from './assets/images/fildr-help.png'
 
+import kuha1 from './assets/images/Kuha1.png'
+import kuha2 from './assets/images/Kuha2.png'
+
 import galleryHero from './assets/images/gallery-hero.png'
 import galleryGrid from './assets/images/gallery-grid.png'
 import galleryView from './assets/images/gallery-lightbox.png'
@@ -75,6 +78,23 @@ const PROJECTS = [
       { label: 'GitHub', href: 'https://github.com/Ganawil60/Fildr' },
       { label: 'Watch demo', href: 'https://youtu.be/3WlPHS4oxso' },
       { label: 'Download', href: 'https://ganawil60.github.io/Fildr-Website/' },
+    ],
+  },
+  {
+    tag: 'Side project',
+    title: 'Kuha',
+    tagline: 'Paste a link. Kuha it.',
+    images: [
+      { src: kuha1, caption: 'Kuha' },
+      { src: kuha2, caption: 'Kuha' },
+    ],
+    desc: 'A personal side project for downloading videos. Paste a link, check the preview, then save it as MP4 video or MP3/M4A audio. Downloads land in your Windows Downloads folder, neatly split into Videos, Music, and Images folders, so nothing ends up scattered. Built with Python for Windows 10 and 11.',
+    role: 'Solo Developer',
+    stack: ['Python', 'customtkinter', 'PyInstaller'],
+    extraLabel: 'Platform',
+    extra: ['Windows only'],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Ganawil60/Kuha' },
     ],
   },
   {
