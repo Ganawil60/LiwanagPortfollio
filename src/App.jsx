@@ -40,7 +40,7 @@ const PROFILE = {
 
 const PROJECTS = [
   {
-    tag: 'Capstone Project',
+    tag: 'Capstone project',
     title: 'Hostel Management System with LMS Integration',
     tagline: '',
     images: [
@@ -56,7 +56,7 @@ const PROJECTS = [
     links: [],
   },
   {
-    tag: 'Side Project',
+    tag: 'Side project',
     title: 'Fildr',
     tagline: 'Fill. Folder. Done.',
     images: [
@@ -73,12 +73,12 @@ const PROJECTS = [
     extra: ['Windows only'],
     links: [
       { label: 'GitHub', href: 'https://github.com/Ganawil60/Fildr' },
-      { label: 'Watch Demo', href: 'https://youtu.be/3WlPHS4oxso' },
+      { label: 'Watch demo', href: 'https://youtu.be/3WlPHS4oxso' },
       { label: 'Download', href: 'https://ganawil60.github.io/Fildr-Website/' },
     ],
   },
   {
-    tag: 'Side Project',
+    tag: 'Side project',
     title: 'Liwanag-Gallery',
     tagline: '',
     images: [
@@ -89,7 +89,7 @@ const PROJECTS = [
     desc: "A home for my favorite photography. Liwanag Gallery is a gallery website where I share my best shots, built around a clean layout that lets the photos take center stage. Images are hosted on Cloudinary, which handles storage, resizing, and fast delivery. Designed and built by me as a personal side project.",
     role: 'Solo Developer',
     stack: ['Tailwind CSS', 'Next.js', 'React'],
-    extraLabel: 'Image Library',
+    extraLabel: 'Image library',
     extra: ['Cloudinary'],
     links: [
       { label: 'Visit', href: 'https://liwanag-gallery.vercel.app/' },
@@ -133,6 +133,27 @@ const EDUCATION = [
   { logo: cbes, school: 'Cuayan Bugtong Elementary School', years: '2009 - 2016', desc: '' },
 ]
 
+// ---------- Design tokens (Vercel-inspired) ----------
+// Stacked shadows with an inset-style hairline ring, never a single heavy drop.
+const SHADOW_1 = 'shadow-[0_0_0_1px_rgba(0,0,0,0.08)]'
+const SHADOW_3 = 'shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_2px_2px_rgba(0,0,0,0.04),0_8px_8px_-8px_rgba(0,0,0,0.04)]'
+const SHADOW_4 = 'shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_2px_2px_rgba(0,0,0,0.04),0_8px_16px_-4px_rgba(0,0,0,0.04)]'
+const SHADOW_5 = 'shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_rgba(0,0,0,0.02),0_8px_16px_-4px_rgba(0,0,0,0.04),0_24px_32px_-8px_rgba(0,0,0,0.06)]'
+
+const MESH =
+  'radial-gradient(40% 55% at 18% 35%, #007cf0 0%, transparent 70%),' +
+  'radial-gradient(35% 50% at 40% 15%, #00dfd8 0%, transparent 70%),' +
+  'radial-gradient(40% 55% at 65% 30%, #7928ca 0%, transparent 70%),' +
+  'radial-gradient(35% 50% at 82% 40%, #ff0080 0%, transparent 70%),' +
+  'radial-gradient(30% 45% at 95% 65%, #f9cb28 0%, transparent 70%),' +
+  'radial-gradient(30% 45% at 5% 70%, #ff4d4d 0%, transparent 70%)'
+
+const GLOBAL_CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap');
+html { scroll-behavior: smooth; }
+.lee-mono { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; }
+`
+
 // ---------- Small helpers ----------
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
@@ -159,7 +180,7 @@ function Reveal({ children, delay = 0, className = '' }) {
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={`transition-all duration-700 ease-out ${
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
       } ${className}`}
     >
       {children}
@@ -170,16 +191,17 @@ function Reveal({ children, delay = 0, className = '' }) {
 function SectionTitle({ eyebrow, title }) {
   return (
     <div className="mb-12 text-center md:mb-16">
-      <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#7ef0c0]">{eyebrow}</p>
-      <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{title}</h2>
-      <div className="mx-auto mt-4 h-1 w-14 rounded-full bg-[#7ef0c0]" />
+      <p className="lee-mono mb-3 text-xs uppercase tracking-[0.12em] text-[#888]">{eyebrow}</p>
+      <h2 className="text-[28px] font-semibold leading-10 tracking-[-1.28px] text-[#171717] sm:text-[32px]">{title}</h2>
     </div>
   )
 }
 
 function Chip({ children }) {
   return (
-    <span className="cursor-default select-none rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-slate-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7ef0c0]/50 hover:bg-[#7ef0c0]/10 hover:text-[#7ef0c0]">
+    <span
+      className={`cursor-default select-none rounded-md bg-white px-3 py-1.5 text-sm font-medium tracking-[-0.28px] text-[#171717] transition-colors duration-200 hover:bg-[#f5f5f5] ${SHADOW_1}`}
+    >
       {children}
     </span>
   )
@@ -191,7 +213,7 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10)
+    const onScroll = () => setScrolled(window.scrollY > 4)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -200,33 +222,43 @@ function Navbar() {
   return (
     <nav
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        scrolled || open ? 'border-b border-white/10 bg-[#08110f]/80 backdrop-blur-xl' : 'bg-transparent'
+        scrolled || open ? 'border-b border-[#ebebeb] bg-white/80 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
-        <a href="#home" className="rounded-lg border-2 border-[#7ef0c0] px-2.5 py-0.5 text-xl font-extrabold tracking-widest text-[#7ef0c0] transition-colors hover:bg-[#7ef0c0] hover:text-[#08110f]">
-          LEE
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5">
+        <a href="#home" className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.3px] text-[#171717]">
+          <span className="inline-block h-0 w-0 border-x-[7px] border-b-[12px] border-x-transparent border-b-[#171717]" aria-hidden="true" />
+          Lee
         </a>
 
         {/* Desktop links */}
         <ul className="hidden items-center gap-1 md:flex">
           {NAV.map(([label, href]) => (
             <li key={href}>
-              <a href={href} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-[#7ef0c0]">
+              <a href={href} className="rounded-full px-3 py-2 text-sm tracking-[-0.28px] text-[#4d4d4d] transition-colors hover:bg-black/5 hover:text-[#171717]">
                 {label}
               </a>
             </li>
           ))}
         </ul>
 
+        <div className="hidden items-center gap-2 md:flex">
+          <a href={PROFILE.github} target="_blank" rel="noreferrer" className={`flex h-7 items-center rounded-md bg-white px-2.5 text-sm font-medium tracking-[-0.28px] text-[#171717] transition-colors hover:bg-[#fafafa] ${SHADOW_1}`}>
+            GitHub
+          </a>
+          <a href="#contact" className="flex h-7 items-center rounded-md bg-[#171717] px-2.5 text-sm font-medium tracking-[-0.28px] text-white transition-colors hover:bg-[#383838]">
+            Contact
+          </a>
+        </div>
+
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
           aria-expanded={open}
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-slate-200 md:hidden"
+          className={`flex h-9 w-9 items-center justify-center rounded-md bg-white text-[#171717] md:hidden ${SHADOW_1}`}
         >
-          <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" viewBox="0 0 24 24">
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" viewBox="0 0 24 24">
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
@@ -234,13 +266,13 @@ function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <ul className="flex flex-col gap-1 px-5 pb-4 md:hidden">
+        <ul className="flex flex-col px-5 pb-4 md:hidden">
           {NAV.map(([label, href]) => (
-            <li key={href}>
+            <li key={href} className="border-t border-[#ebebeb] first:border-t-0">
               <a
                 href={href}
                 onClick={() => setOpen(false)}
-                className="block rounded-lg px-3 py-3 font-medium text-slate-200 hover:bg-white/5 hover:text-[#7ef0c0]"
+                className="block py-3 text-[15px] font-medium text-[#171717]"
               >
                 {label}
               </a>
@@ -255,50 +287,49 @@ function Navbar() {
 // ---------- Hero ----------
 function Hero() {
   return (
-    <section id="home" className="relative flex min-h-screen items-center overflow-hidden px-5 pb-16 pt-28">
-      <div className="pointer-events-none absolute -left-32 top-20 h-96 w-96 rounded-full bg-[#7ef0c0]/10 blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" />
+    <section id="home" className="relative flex min-h-screen scroll-mt-16 items-center overflow-hidden bg-white px-5 pb-24 pt-32">
+      {/* Mesh gradient: the one decorative element, kept at hero scale */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[75%] opacity-[0.38] blur-3xl"
+        style={{
+          backgroundImage: MESH,
+          WebkitMaskImage: 'linear-gradient(to bottom, #000 35%, transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, #000 35%, transparent 100%)',
+        }}
+      />
 
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-5">
-        {/* Photo (first on mobile) */}
-        <div className="order-1 flex justify-center lg:order-2 lg:col-span-2">
-          <div className="relative">
-            <div className="absolute -inset-4 rounded-[2rem] bg-[#7ef0c0]/20 blur-2xl" />
-            <img
-              src={Me}
-              alt={PROFILE.fullName}
-              className="relative h-72 w-64 rounded-3xl border border-[#7ef0c0]/30 object-cover shadow-2xl sm:h-96 sm:w-80 lg:h-[30rem] lg:w-96"
-            />
-          </div>
+      <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center text-center">
+        <img
+          src={Me}
+          alt={PROFILE.fullName}
+          className={`mb-8 h-24 w-24 rounded-full border-4 border-white object-cover ${SHADOW_4}`}
+        />
+
+        <span className={`lee-mono mb-6 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs text-[#4d4d4d] backdrop-blur ${SHADOW_1}`}>
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0070f3]" />
+          Hi, I&apos;m {PROFILE.name} · open to internships
+        </span>
+
+        <h1 className="text-[40px] font-semibold leading-[1.05] tracking-[-2.4px] text-[#171717] sm:text-5xl lg:text-[64px] lg:tracking-[-3px]">
+          Front-end developer.
+        </h1>
+        <p className="mt-4 text-xl font-medium tracking-[-0.6px] text-[#888] sm:text-2xl">Software developer · IT student</p>
+
+        <p className="mt-6 max-w-xl text-[17px] leading-7 text-[#4d4d4d]">
+          I&apos;m a 4th-year BS Information Technology student specializing in front-end development. I build clean, responsive interfaces with HTML, CSS, JavaScript, and React, and I care about layouts that are simple to use and easy to maintain. Currently looking for an internship where I can contribute to real projects and keep learning.
+        </p>
+
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="#proj" className="flex h-12 items-center justify-center rounded-full bg-[#171717] px-6 text-base font-medium text-white transition-colors hover:bg-[#383838]">
+            View projects
+          </a>
+          <a href="#skills" className={`flex h-12 items-center justify-center rounded-full bg-white px-6 text-base font-medium text-[#171717] transition-colors hover:bg-[#fafafa] ${SHADOW_1}`}>
+            View more ↓
+          </a>
         </div>
 
-        {/* Text */}
-        <div className="order-2 text-center lg:order-1 lg:col-span-3 lg:text-left">
-          <p className="mb-4 font-mono text-base text-[#7ef0c0] sm:text-lg">Hi, I&apos;m {PROFILE.name}!</p>
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#7ef0c0]/40 bg-[#7ef0c0]/10 px-4 py-1.5 text-sm font-semibold text-[#7ef0c0]">
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6L12 2zm7 11l.9 2.6L22.5 16l-2.6.9L19 19.5l-.9-2.6-2.6-.9 2.6-.9L19 13zM6 15l.7 2.1L8.8 18l-2.1.7L6 20.8l-.7-2.1L3.2 18l2.1-.9L6 15z" />
-            </svg>
-            Frontend/Software Developer
-          </span>
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl">
-            Front-End <span className="text-[#7ef0c0]">Developer</span>
-          </h1>
-          <p className="mt-3 text-xl font-semibold text-slate-400 sm:text-2xl">Software Developer · IT Student</p>
-          <p className="mx-auto mt-6 max-w-xl text-slate-400 lg:mx-0">
-            I'm a 4th-year BS Information Technology student specializing in front-end development. I build clean, responsive interfaces with HTML, CSS, JavaScript, and React, and I care about layouts that are simple to use and easy to maintain. Currently looking for an internship where I can contribute to real projects and keep learning.
-          </p>
-          <p className="mt-6 font-semibold italic tracking-wide text-[#7ef0c0]">&quot;Have any project in mind? Let&apos;s create it!&quot;</p>
-
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-            <a href="#proj" className="rounded-xl bg-[#7ef0c0] px-6 py-3 text-center font-bold text-[#08110f] shadow-lg shadow-[#7ef0c0]/20 transition-all hover:-translate-y-0.5 hover:bg-[#9ff5d3]">
-              View Projects
-            </a>
-            <a href="#skills" className="rounded-xl border border-[#7ef0c0]/40 px-6 py-3 text-center font-semibold text-[#7ef0c0] transition-all hover:-translate-y-0.5 hover:bg-[#7ef0c0]/10">
-              View More ↓
-            </a>
-          </div>
-        </div>
+        <p className="lee-mono mt-10 text-xs text-[#888]">&quot;Have any project in mind? Let&apos;s create it!&quot;</p>
       </div>
     </section>
   )
@@ -307,21 +338,18 @@ function Hero() {
 // ---------- Skills ----------
 function Skills() {
   return (
-    <section id="skills" className="px-5 py-20 md:py-28">
+    <section id="skills" className="scroll-mt-16 bg-[#fafafa] px-5 py-24 md:py-32">
       <div className="mx-auto max-w-5xl">
-        <SectionTitle eyebrow="What I use" title="My Toolbox" />
+        <SectionTitle eyebrow="What I use" title="My toolbox." />
 
-        <Reveal className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 shadow-xl sm:p-10">
+        <Reveal className={`rounded-xl bg-white p-6 sm:p-10 ${SHADOW_4}`}>
           <div className="grid gap-10 md:grid-cols-5">
-            <div className="flex flex-col gap-6 md:col-span-3">
-              <h3 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-[#7ef0c0]">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-[#7ef0c0]" />
-                Development &amp; Languages
-              </h3>
+            <div className="flex flex-col gap-7 md:col-span-3">
+              <h3 className="lee-mono text-xs uppercase tracking-[0.12em] text-[#888]">Development &amp; languages</h3>
               {SKILL_GROUPS.map((group) => (
                 <div key={group.title}>
-                  <p className="mb-3 text-sm font-semibold text-slate-500">{group.title}</p>
-                  <div className="flex flex-wrap gap-2.5">
+                  <p className="mb-3 text-sm font-medium tracking-[-0.28px] text-[#171717]">{group.title}</p>
+                  <div className="flex flex-wrap gap-2">
                     {group.skills.map((s) => (
                       <Chip key={s}>{s}</Chip>
                     ))}
@@ -330,12 +358,9 @@ function Skills() {
               ))}
             </div>
 
-            <div className="flex flex-col gap-4 md:col-span-2">
-              <h3 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-[#7ef0c0]">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-[#7ef0c0]" />
-                UI/UX &amp; Design
-              </h3>
-              <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-col gap-4 border-t border-[#ebebeb] pt-8 md:col-span-2 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+              <h3 className="lee-mono text-xs uppercase tracking-[0.12em] text-[#888]">UI/UX &amp; design</h3>
+              <div className="flex flex-wrap gap-2">
                 {DESIGN_SKILLS.map((s) => (
                   <Chip key={s}>{s}</Chip>
                 ))}
@@ -350,7 +375,7 @@ function Skills() {
 
 // ---------- Projects ----------
 // Screenshot carousel: arrows, dots, swipe on touch, and left/right keys when focused.
-// Clicking a slide opens it full size in the same lightbox used by the certificates.
+// Slightly darkened until hovered. Clicking a slide opens it full size in the lightbox.
 function Carousel({ images, title, onOpen }) {
   const [index, setIndex] = useState(0)
   const touchStart = useRef(null)
@@ -372,9 +397,12 @@ function Carousel({ images, title, onOpen }) {
     if (e.key === 'ArrowRight') go(index + 1)
   }
 
+  const arrow =
+    'absolute top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-lg leading-none text-[#171717] shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_2px_4px_rgba(0,0,0,0.12)] transition-all hover:bg-white lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100'
+
   return (
     <div
-      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#08110f]/60 outline-none focus-visible:border-[#7ef0c0]/50"
+      className={`group relative overflow-hidden rounded-lg bg-white outline-none focus-visible:ring-2 focus-visible:ring-[#0070f3] ${SHADOW_1}`}
       tabIndex={0}
       onKeyDown={onKeyDown}
       onTouchStart={(e) => (touchStart.current = e.touches[0].clientX)}
@@ -383,61 +411,50 @@ function Carousel({ images, title, onOpen }) {
       aria-roledescription="carousel"
       aria-label={`${title} screenshots`}
     >
-      <div className="relative overflow-hidden">
-      {/* Slides */}
-      <div
-        className="flex transition-transform duration-500 ease-out"
-        style={{ transform: `translateX(-${index * 100}%)` }}
-      >
-        {images.map((img, i) => (
-          <button
-            key={img.src}
-            type="button"
-            onClick={() => onOpen({ img: img.src, title: `${title}: ${img.caption}` })}
-            className="aspect-[16/10] w-full shrink-0 cursor-zoom-in"
-            aria-hidden={i !== index}
-            tabIndex={i === index ? 0 : -1}
-          >
-            <img
-              src={img.src}
-              alt={`${title}: ${img.caption}`}
-              loading="lazy"
-              draggable="false"
-              className="h-full w-full object-cover object-top"
-            />
-          </button>
-        ))}
-      </div>
+      <div className="relative overflow-hidden bg-[#171717]">
+        {/* Slides */}
+        <div
+          className="flex transition-transform duration-500 ease-out"
+          style={{ transform: `translateX(-${index * 100}%)` }}
+        >
+          {images.map((img, i) => (
+            <button
+              key={img.src}
+              type="button"
+              onClick={() => onOpen({ img: img.src, title: `${title}: ${img.caption}` })}
+              className="aspect-[16/10] w-full shrink-0 cursor-zoom-in"
+              aria-hidden={i !== index}
+              tabIndex={i === index ? 0 : -1}
+            >
+              <img
+                src={img.src}
+                alt={`${title}: ${img.caption}`}
+                loading="lazy"
+                draggable="false"
+                className="h-full w-full object-cover object-top"
+              />
+            </button>
+          ))}
+        </div>
 
-      {/* Arrows (only when there is more than one image) */}
-      {count > 1 && (
-        <>
-          <button
-            type="button"
-            onClick={() => go(index - 1)}
-            aria-label="Previous screenshot"
-            className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg text-white opacity-100 backdrop-blur transition-all hover:bg-[#7ef0c0] hover:text-[#08110f] lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100"
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            onClick={() => go(index + 1)}
-            aria-label="Next screenshot"
-            className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-lg text-white opacity-100 backdrop-blur transition-all hover:bg-[#7ef0c0] hover:text-[#08110f] lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100"
-          >
-            ›
-          </button>
-        </>
-      )}
+        {count > 1 && (
+          <>
+            <button type="button" onClick={() => go(index - 1)} aria-label="Previous screenshot" className={`${arrow} left-2`}>
+              ‹
+            </button>
+            <button type="button" onClick={() => go(index + 1)} aria-label="Next screenshot" className={`${arrow} right-2`}>
+              ›
+            </button>
+          </>
+        )}
 
-      {/* Slight darkening that fades away on hover/focus */}
-      <div className="pointer-events-none absolute inset-0 bg-black/40 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0" />
+        {/* Slight darkening that fades away on hover/focus */}
+        <div className="pointer-events-none absolute inset-0 bg-black/40 transition-opacity duration-300 group-hover:opacity-0 group-focus-within:opacity-0" />
       </div>
 
       {/* Caption + dots */}
-      <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3">
-        <p className="truncate font-mono text-xs text-slate-400">{images[index].caption}</p>
+      <div className="flex items-center justify-between gap-3 border-t border-[#ebebeb] px-4 py-3">
+        <p className="lee-mono truncate text-xs text-[#888]">{images[index].caption}</p>
         {count > 1 && (
           <div className="flex shrink-0 items-center gap-1.5">
             {images.map((img, i) => (
@@ -447,8 +464,8 @@ function Carousel({ images, title, onOpen }) {
                 onClick={() => setIndex(i)}
                 aria-label={`Go to screenshot ${i + 1}`}
                 aria-current={i === index}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === index ? 'w-5 bg-[#7ef0c0]' : 'w-2 bg-white/20 hover:bg-white/40'
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  i === index ? 'w-5 bg-[#171717]' : 'w-1.5 bg-black/15 hover:bg-black/30'
                 }`}
               />
             ))}
@@ -461,34 +478,38 @@ function Carousel({ images, title, onOpen }) {
 
 function Projects({ onOpen }) {
   return (
-    <section id="proj" className="px-5 py-20 md:py-28">
+    <section id="proj" className="scroll-mt-16 bg-[#fafafa] px-5 py-24 md:py-32">
       <div className="mx-auto max-w-5xl">
-        <SectionTitle eyebrow="My work" title="Projects" />
+        <SectionTitle eyebrow="My work" title="Projects." />
 
         <div className="flex flex-col gap-8">
           {PROJECTS.map((p, i) => (
             <Reveal
               key={p.title}
               delay={i * 80}
-              className="grid gap-8 rounded-3xl border border-white/10 bg-white/[0.03] p-6 shadow-xl transition-colors duration-300 hover:border-[#7ef0c0]/30 sm:p-10 lg:grid-cols-5"
+              className={`grid gap-8 rounded-xl bg-white p-6 transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgba(0,0,0,0.12),0_2px_2px_rgba(0,0,0,0.04),0_8px_16px_-4px_rgba(0,0,0,0.08)] sm:p-8 lg:grid-cols-5 ${SHADOW_4}`}
             >
               <div className="lg:col-span-3">
-                <span className="inline-block rounded-full border border-[#7ef0c0]/40 bg-[#7ef0c0]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#7ef0c0]">
+                <span className="lee-mono inline-block rounded-full bg-[#fafafa] px-2.5 py-1 text-xs text-[#4d4d4d] shadow-[0_0_0_1px_rgba(0,0,0,0.08)]">
                   {p.tag}
                 </span>
-                <h3 className="mt-4 text-2xl font-bold text-white sm:text-3xl">{p.title}</h3>
-                {p.tagline && <p className="mt-1 font-mono text-sm text-[#7ef0c0]">{p.tagline}</p>}
-                <p className="mt-4 leading-relaxed text-slate-400 sm:text-justify">{p.desc}</p>
+                <h3 className="mt-4 text-2xl font-semibold leading-8 tracking-[-0.96px] text-[#171717] sm:text-[28px] sm:leading-9">{p.title}</h3>
+                {p.tagline && <p className="lee-mono mt-1.5 text-sm text-[#0070f3]">{p.tagline}</p>}
+                <p className="mt-4 leading-7 text-[#4d4d4d] sm:text-justify">{p.desc}</p>
 
                 {p.links.length > 0 && (
                   <div className="mt-6 flex flex-wrap gap-3">
-                    {p.links.map((l) => (
+                    {p.links.map((l, idx) => (
                       <a
                         key={l.href}
                         href={l.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="rounded-xl border border-[#7ef0c0]/40 px-5 py-2.5 text-sm font-semibold text-[#7ef0c0] transition-all hover:-translate-y-0.5 hover:bg-[#7ef0c0]/10"
+                        className={
+                          idx === 0
+                            ? 'flex h-9 items-center rounded-full bg-[#171717] px-4 text-sm font-medium text-white transition-colors hover:bg-[#383838]'
+                            : `flex h-9 items-center rounded-full bg-white px-4 text-sm font-medium text-[#171717] transition-colors hover:bg-[#fafafa] ${SHADOW_1}`
+                        }
                       >
                         {l.label} ↗
                       </a>
@@ -497,25 +518,25 @@ function Projects({ onOpen }) {
                 )}
               </div>
 
-              <div className="flex min-w-0 flex-col gap-6 lg:col-span-2">
-                <div className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-[#08110f]/60 p-6">
+              <div className="min-w-0 lg:col-span-2">
+                <div className="flex flex-col gap-6 rounded-lg bg-[#fafafa] p-5 shadow-[0_0_0_1px_rgba(0,0,0,0.06)]">
                   <div>
-                    <p className="mb-1 font-mono text-xs uppercase tracking-widest text-slate-500">Role</p>
-                    <p className="font-semibold text-[#7ef0c0]">{p.role}</p>
+                    <p className="lee-mono mb-1.5 text-xs uppercase tracking-[0.12em] text-[#888]">Role</p>
+                    <p className="text-[15px] font-medium tracking-[-0.3px] text-[#171717]">{p.role}</p>
                   </div>
                   <div>
-                    <p className="mb-2 font-mono text-xs uppercase tracking-widest text-slate-500">Tech Stack</p>
+                    <p className="lee-mono mb-2 text-xs uppercase tracking-[0.12em] text-[#888]">Tech stack</p>
                     <div className="flex flex-wrap gap-2">
                       {p.stack.map((s) => (
-                        <span key={s} className="rounded-lg bg-white/5 px-3 py-1.5 text-sm text-slate-200">{s}</span>
+                        <span key={s} className={`lee-mono rounded-md bg-white px-2.5 py-1 text-xs text-[#171717] ${SHADOW_1}`}>{s}</span>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <p className="mb-2 font-mono text-xs uppercase tracking-widest text-slate-500">{p.extraLabel}</p>
+                    <p className="lee-mono mb-2 text-xs uppercase tracking-[0.12em] text-[#888]">{p.extraLabel}</p>
                     <div className="flex flex-wrap gap-2">
                       {p.extra.map((m) => (
-                        <span key={m} className="rounded-lg bg-[#7ef0c0]/10 px-3 py-1.5 text-sm text-[#7ef0c0]">{m}</span>
+                        <span key={m} className="rounded-full bg-[#d3e5ff] px-2.5 py-1 text-xs font-medium text-[#0761d1]">{m}</span>
                       ))}
                     </div>
                   </div>
@@ -534,21 +555,23 @@ function Projects({ onOpen }) {
 // ---------- Certificates ----------
 function Certificates({ onOpen }) {
   return (
-    <section id="cert" className="px-5 py-20 md:py-28">
+    <section id="cert" className="scroll-mt-16 bg-white px-5 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle eyebrow="Achievements" title="Certificates" />
+        <SectionTitle eyebrow="Achievements" title="Certificates." />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {CERTS.map((c, i) => (
             <Reveal key={c.title} delay={(i % 4) * 80} className="h-full">
               <button
                 onClick={() => onOpen(c)}
-                className="group flex h-full w-full cursor-zoom-in flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#7ef0c0]/50 hover:shadow-xl hover:shadow-[#7ef0c0]/10"
+                className={`group flex h-full w-full cursor-zoom-in flex-col overflow-hidden rounded-lg bg-white text-left transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(0,0,0,0.12),0_2px_2px_rgba(0,0,0,0.04),0_8px_16px_-4px_rgba(0,0,0,0.08)] ${SHADOW_3}`}
               >
-                <img src={c.img} alt={c.title} className="h-44 w-full shrink-0 object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div className="overflow-hidden border-b border-[#ebebeb] bg-[#fafafa]">
+                  <img src={c.img} alt={c.title} className="h-44 w-full shrink-0 object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                </div>
                 <div className="flex grow flex-col p-4">
-                  <h3 className="font-bold text-white">{c.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{c.desc}</p>
+                  <h3 className="text-[15px] font-semibold tracking-[-0.3px] text-[#171717]">{c.title}</h3>
+                  <p className="mt-1.5 text-[13px] leading-5 text-[#666]">{c.desc}</p>
                 </div>
               </button>
             </Reveal>
@@ -562,20 +585,20 @@ function Certificates({ onOpen }) {
 // ---------- Education ----------
 function Education() {
   return (
-    <section id="educ" className="px-5 py-20 md:py-28">
+    <section id="educ" className="scroll-mt-16 bg-[#fafafa] px-5 py-24 md:py-32">
       <div className="mx-auto max-w-4xl">
-        <SectionTitle eyebrow="Background" title="Education" />
+        <SectionTitle eyebrow="Background" title="Education." />
 
-        <div className="relative flex flex-col gap-6 sm:border-l sm:border-[#7ef0c0]/30 sm:pl-10">
+        <div className="relative flex flex-col gap-5 sm:border-l sm:border-[#ebebeb] sm:pl-10">
           {EDUCATION.map((e, i) => (
             <Reveal key={e.school} delay={i * 80}>
-              <div className="relative flex flex-col items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center sm:flex-row sm:text-left">
-                <span className="absolute -left-[3.05rem] top-1/2 hidden h-3.5 w-3.5 -translate-y-1/2 rounded-full border-2 border-[#08110f] bg-[#7ef0c0] sm:block" />
-                <img src={e.logo} alt={`${e.school} logo`} className="h-24 w-24 shrink-0 rounded-2xl bg-white/5 object-contain p-2" />
+              <div className={`relative flex flex-col items-center gap-5 rounded-lg bg-white p-5 text-center sm:flex-row sm:text-left ${SHADOW_3}`}>
+                <span className="absolute -left-[3.05rem] top-1/2 hidden h-3 w-3 -translate-y-1/2 rounded-full border-2 border-[#fafafa] bg-[#171717] sm:block" />
+                <img src={e.logo} alt={`${e.school} logo`} className="h-20 w-20 shrink-0 rounded-lg bg-[#fafafa] object-contain p-2" />
                 <div>
-                  <h3 className="text-lg font-bold text-white sm:text-xl">{e.school}</h3>
-                  <p className="mt-1 font-mono text-sm font-semibold text-[#7ef0c0]">{e.years}</p>
-                  {e.desc && <p className="mt-2 text-sm text-slate-400">{e.desc}</p>}
+                  <h3 className="text-lg font-semibold tracking-[-0.4px] text-[#171717] sm:text-xl">{e.school}</h3>
+                  <p className="lee-mono mt-1 text-xs text-[#888]">{e.years}</p>
+                  {e.desc && <p className="mt-2 text-sm text-[#4d4d4d]">{e.desc}</p>}
                 </div>
               </div>
             </Reveal>
@@ -586,32 +609,37 @@ function Education() {
   )
 }
 
-// ---------- Contact + Footer ----------
+// ---------- Contact (dark polarity-flipped band, ends the page) ----------
 function Contact() {
   return (
-    <section id="contact" className="px-5 py-20 md:py-28">
-      <Reveal className="mx-auto max-w-3xl rounded-3xl border border-[#7ef0c0]/20 bg-gradient-to-br from-[#7ef0c0]/10 to-transparent p-8 text-center sm:p-12">
-        <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#7ef0c0]">Get in touch</p>
-        <h2 className="text-3xl font-extrabold text-white sm:text-4xl">Have a project in mind?</h2>
-        <p className="mx-auto mt-4 max-w-md text-slate-400">I&apos;m open to internships and collaborations. Let&apos;s build something great together.</p>
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href={`mailto:${PROFILE.email}`} className="rounded-xl bg-[#7ef0c0] px-6 py-3 font-bold text-[#08110f] transition-all hover:-translate-y-0.5 hover:bg-[#9ff5d3]">
-            Email Me
+    <section id="contact" className="relative scroll-mt-16 overflow-hidden bg-[#171717] px-5 py-24 md:py-32">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 opacity-25 blur-3xl"
+        style={{
+          backgroundImage: MESH,
+          WebkitMaskImage: 'linear-gradient(to top, #000 20%, transparent 100%)',
+          maskImage: 'linear-gradient(to top, #000 20%, transparent 100%)',
+        }}
+      />
+      <Reveal className="relative mx-auto max-w-2xl text-center">
+        <p className="lee-mono mb-3 text-xs uppercase tracking-[0.12em] text-[#a1a1a1]">Get in touch</p>
+        <h2 className="text-[32px] font-semibold leading-10 tracking-[-1.28px] text-white sm:text-5xl sm:leading-[1.05] sm:tracking-[-2.4px]">
+          Have a project in mind?
+        </h2>
+        <p className="mx-auto mt-5 max-w-md leading-7 text-[#a1a1a1]">
+          I&apos;m open to internships and collaborations. Let&apos;s build something great together.
+        </p>
+        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href={`mailto:${PROFILE.email}`} className="flex h-12 items-center justify-center rounded-full bg-white px-6 text-base font-medium text-[#171717] transition-colors hover:bg-[#ebebeb]">
+            Email me
           </a>
-          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="rounded-xl border border-[#7ef0c0]/40 px-6 py-3 font-semibold text-[#7ef0c0] transition-all hover:-translate-y-0.5 hover:bg-[#7ef0c0]/10">
+          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="flex h-12 items-center justify-center rounded-full px-6 text-base font-medium text-white shadow-[0_0_0_1px_rgba(255,255,255,0.2)] transition-colors hover:bg-white/10">
             GitHub
           </a>
         </div>
       </Reveal>
     </section>
-  )
-}
-
-function Footer() {
-  return (
-    <footer className="border-t border-white/10 px-5 py-8 text-center text-sm text-slate-500">
-      © {new Date().getFullYear()} {PROFILE.fullName}. All rights reserved.
-    </footer>
   )
 }
 
@@ -634,20 +662,20 @@ function Lightbox({ cert, onClose }) {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
     >
-      <div className="relative max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-[#0d1a17] p-2 shadow-2xl">
+      <div className={`relative max-h-[90vh] max-w-4xl overflow-hidden rounded-xl bg-white p-2 ${SHADOW_5}`}>
         <img
           src={cert.img}
           alt={cert.title}
           onClick={(e) => e.stopPropagation()}
-          className="max-h-[82vh] max-w-full rounded-xl object-contain"
+          className="max-h-[80vh] max-w-full rounded-lg object-contain"
         />
-        <p className="px-2 pb-1 pt-2 text-center text-sm text-slate-300">{cert.title}</p>
+        <p className="px-2 pb-1 pt-2 text-center text-sm tracking-[-0.28px] text-[#4d4d4d]">{cert.title}</p>
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-4 top-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-black/60 text-xl font-bold text-white transition-colors hover:bg-[#7ef0c0] hover:text-[#08110f]"
+          className={`absolute right-4 top-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-base text-[#171717] transition-colors hover:bg-[#f5f5f5] ${SHADOW_1}`}
         >
           ✕
         </button>
@@ -661,7 +689,11 @@ function App() {
   const [activeCert, setActiveCert] = useState(null)
 
   return (
-    <div className="min-h-screen scroll-smooth bg-[#08110f] font-sans text-slate-200 antialiased selection:bg-[#7ef0c0] selection:text-[#08110f]">
+    <div
+      className="min-h-screen bg-[#fafafa] text-[#171717] antialiased selection:bg-[#171717] selection:text-[#f2f2f2]"
+      style={{ fontFamily: "Geist, Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" }}
+    >
+      <style>{GLOBAL_CSS}</style>
       <Navbar />
       <Hero />
       <Skills />
@@ -669,7 +701,6 @@ function App() {
       <Certificates onOpen={setActiveCert} />
       <Education />
       <Contact />
-      <Footer />
       <Lightbox cert={activeCert} onClose={() => setActiveCert(null)} />
     </div>
   )
