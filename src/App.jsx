@@ -75,7 +75,6 @@ const NAV = [
 ]
 
 const SKILL_GROUPS = [
-  { title: 'AI-Assisted Development', skills: ['AI-Assisted Programming', 'AI-Driven Debugging', 'Prompt Engineering', 'Generative AI'] },
   { title: 'Front-End', skills: ['React', 'Next.js', 'Tailwind CSS', 'JavaScript', 'HTML5', 'CSS3'] },
   { title: 'Back-End', skills: ['PHP', 'Laravel', 'Java', 'Python'] },
   { title: 'Database', skills: ['MySQL'] },
@@ -255,9 +254,7 @@ function Hero() {
           </h1>
           <p className="mt-3 text-xl font-semibold text-slate-400 sm:text-2xl">Software Developer · IT Student</p>
           <p className="mx-auto mt-6 max-w-xl text-slate-400 lg:mx-0">
-            An aspiring front-end / software developer with a passion for beautiful design, creativity, and functionality.
-            I build faster and smarter as an <span className="font-semibold text-[#7ef0c0]">AI-assisted developer</span>, using AI
-            tools to speed up coding, debugging, and problem-solving. Currently studying BS in Information Technology.
+            I'm a 4th-year BS Information Technology student specializing in front-end development. I build clean, responsive interfaces with HTML, CSS, JavaScript, and React, and I care about layouts that are simple to use and easy to maintain. Currently looking for an internship where I can contribute to real projects and keep learning.
           </p>
           <p className="mt-6 font-semibold italic tracking-wide text-[#7ef0c0]">&quot;Have any project in mind? Let&apos;s create it!&quot;</p>
 
