@@ -52,7 +52,7 @@ const PROJECTS = [
       { src: hmsRooms, caption: 'Front desk: Rooms' },
     ],
     desc: "Served as the Lead Front-End Developer for an enterprise-scale platform combining a Hostel Management System, Inventory, and an LMS for the Institute of Management. Built the first version of the user interfaces and interactive UI logic from scratch using Vanilla JavaScript, HTML5, and CSS3, then used AI-assisted development to refine the design, optimize performance, fix errors, and build out additional front-end features, ensuring seamless integration with the backend developer’s architecture.",
-    role: 'Lead Front-End Developer',
+    role: 'Front-End Developer',
     stack: ['HTML5', 'CSS3', 'Vanilla JavaScript'],
     extraLabel: 'Modules',
     extra: ['Hostel Management', 'Inventory', 'LMS'],
